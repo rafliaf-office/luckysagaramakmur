@@ -1,0 +1,124 @@
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  background-color: var(--bs-tertiary-bg);
+  min-block-size: 100dvh;
+}
+
+/* Transparent Light/Dark Brand Logo */
+.brand-logo-light {
+  display: block;
+}
+
+.brand-logo-dark {
+  display: none;
+}
+
+[data-bs-theme="dark"] .brand-logo-light {
+  display: none;
+}
+
+[data-bs-theme="dark"] .brand-logo-dark {
+  display: block;
+}
+
+/* Admin Shell */
+.pbm-shell {
+  display: flex;
+  min-block-size: 100dvh;
+}
+
+.pbm-sidebar {
+  inline-size: 270px;
+  flex-shrink: 0;
+  background-color: var(--bs-body-bg);
+  border-inline-end: 1px solid var(--bs-border-color);
+}
+
+.pbm-main {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pbm-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--bs-border-radius);
+  color: var(--bs-secondary-color);
+  text-decoration: none;
+  border-inline-start: 3px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pbm-nav-link:hover {
+  background-color: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
+}
+
+.pbm-nav-link[aria-current="page"],
+.pbm-nav-link.active {
+  background-color: rgba(var(--bs-primary-rgb), 0.12);
+  color: var(--bs-primary);
+  font-weight: 600;
+  border-inline-start-color: var(--bs-primary);
+}
+
+/* Responsive Sticky Table */
+.pbm-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 75dvh);
+}
+
+.pbm-table-wrapper thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--bs-tertiary-bg);
+  white-space: nowrap;
+}
+
+.pbm-input:user-invalid {
+  border-color: var(--bs-danger);
+}
+
+.pbm-input:user-valid {
+  border-color: var(--bs-success);
+}
+
+/* Dark mode compatibility for Tom Select Bootstrap 5 */
+[data-bs-theme="dark"] .ts-control,
+[data-bs-theme="dark"] .ts-dropdown {
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  border-color: var(--bs-border-color);
+}
+
+[data-bs-theme="dark"] .ts-control input {
+  color: var(--bs-body-color);
+}
+
+[data-bs-theme="dark"] .ts-dropdown .option:hover,
+[data-bs-theme="dark"] .ts-dropdown .active {
+  background-color: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
+}
+
+@media print {
+  .pbm-sidebar,
+  .pbm-topbar {
+    display: none !important;
+  }
+  .pbm-shell {
+    display: block;
+  }
+  body {
+    background-color: #ffffff !important;
+  }
+}
